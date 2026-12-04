@@ -1,0 +1,9 @@
+{
+ "Listen":"127.0.0.1:8090",
+ "Data":"./data",
+ "User":"tnr",
+ "Collector":"https://build.example.internal",
+ "Engines":{"CSV":"http://127.0.0.1:8081","GBISML":"http://127.0.0.1:8787","CRE":"http://127.0.0.1:8080"},
+ "Viewers":{},
+ "Margin":5368709120
+}
