@@ -42,4 +42,24 @@ curl -H "Authorization: Bearer ${TNR_COLLECTOR_TOKEN}" \
 
 L’inventaire est persisté avant sa soumission. Les contenus manquants sont envoyés séquentiellement par collecte, avec une limite globale de collectes actives. Un run en attente d’espace libère son créneau entre deux sondages. Les tailles des fichiers n’imposent pas de tampon de même taille ; les manifestes, eux, tiennent en mémoire. L’état persistant est réécrit atomiquement à chaque acquittement, un choix simple adapté à des inventaires de taille modérée. Dimensionner le délai d’opération pour le plus gros transfert et l’inventaire le plus long.
 
+J’ai isolé le verrouillage et la sauvegarde de l’état dans deux fichiers. Go sélectionne automatiquement state_linux.go ou state_windows.go selon la cible. La version Windows utilise un verrou natif, sans dépendance à télécharger.
+
+Si tu compiles sur Windows pour déployer sur ton serveur de build Linux x86-64, voici la commande PowerShell à lancer dans le dossier contenant go.mod :
+
+$env:GOOS = "linux"
+$env:GOARCH = "amd64"
+$env:CGO_ENABLED = "0"
+$env:GOPROXY = "off"
+$env:GOTOOLCHAIN = "local"
+go build -o tnr-collecteur .
+
+Si tu veux exécuter et tester le collecteur sur Windows, ouvre une nouvelle fenêtre PowerShell dans ce même dossier :
+$env:GOPROXY = "off"
+$env:GOTOOLCHAIN = "local"
+go test ./...
+go build -o tnr-collecteur.exe .
+
+Pour l’exécution native, configure state_dir avec un chemin Windows accessible et vérifie que ssh.exe est dans le PATH. J’ai ajouté un test qui vérifie qu’un deuxième collecteur est refusé tant que le premier détient le verrou, puis accepté après sa fermeture. La compilation et ce test restent à confirmer sur ta machine : cet environnement ne dispose pas du compilateur Go.
+
+
 Les états non terminaux sont relancés au démarrage. Après une coupure, le plan est relu et la reprise se fait au niveau fichier. Les conflits de réservation déclenchent un nouveau plan. Cinq erreurs transitoires consécutives conduisent à un état terminal consultable. La réponse indique si une nouvelle tentative logique avec un nouvel identifiant est appropriée. Les accès SSH et les jetons restent sur le build.
