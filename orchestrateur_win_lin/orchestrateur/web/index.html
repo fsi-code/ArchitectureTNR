@@ -1,0 +1,17 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calypso · Pilotage TNR</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head><body>
+<header><div class="brand"><b class="logo">C</b><strong>Calypso</strong><span> / </span>Pilotage TNR</div><small>NON-PROD</small></header>
+<main><div class="title"><div><p class="eyebrow">Centre de comparaison</p><h1>Suivi des runs</h1></div><button id="new">＋ Nouveau run</button></div>
+<p id="alert" role="status" hidden></p>
+<section class="metrics" aria-label="Synthèse"><article><span>Runs enregistrés</span><strong id="total">—</strong></article><article><span>En cours ou en attente</span><strong id="active">—</strong></article><article><span>Terminés</span><strong id="finished">—</strong></article><article><span>En erreur</span><strong id="errors">—</strong></article></section>
+<section class="board"><div class="heading"><h2>Historique</h2><span id="sync" class="muted" role="status"></span></div>
+<div class="filters"><label>Rechercher<input id="search" type="search" placeholder="Campagne, label, environnement…"></label><label>Type<select id="type"><option value="">Tous les types</option><option value="release">Release</option><option value="adhoc">Ad hoc</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Campagne ou label</th><th>Environnements</th><th>État</th><th>Création</th><th>Détail</th></tr></thead><tbody id="rows"></tbody></table></div><p id="empty" class="empty" hidden>Aucun run pour cette sélection.</p></section>
+<section id="detail" class="board" hidden aria-labelledby="detailTitle"><div class="heading"><h2 id="detailTitle">Détail du run</h2><div><button class="quiet" id="repeat">Reprendre les paramètres</button> <button class="quiet" id="closeDetail">Fermer</button></div></div><p id="meta"></p><div id="tasks"></div><section id="reportPanel" hidden aria-label="Rapport détaillé"><h3>Rapport détaillé</h3><div id="reportRows" class="scroll"></div><details><summary>Données JSON</summary><pre id="report" tabindex="0"></pre></details></section></section>
+<nav id="viewers" aria-label="Interfaces des moteurs"></nav></main>
+<dialog id="dialog"><form id="form"><div class="heading"><h2>Nouveau run</h2><button type="button" class="quiet" id="cancel" aria-label="Fermer">×</button></div>
+<label>Type de comparaison<select name="mode"><option value="release">Campagne de release</option><option value="adhoc">Run ad hoc</option></select></label>
+<div id="release"><p class="hint">Test3 (référence) → Test4 (release) · CSV, GBISML et CRE</p><label>Nom de campagne<input name="campaign" maxlength="160" required></label><label>Itération<input name="iteration" maxlength="160" required></label></div>
+<div id="adhoc" hidden><div class="pair"><label>Référence<select name="reference_env"></select></label><label>Candidat<select name="candidate_env"></select></label></div><fieldset><legend>Comparateurs</legend><div id="choices"></div></fieldset></div>
+<label>Label<input name="label" maxlength="160" placeholder="Version ou objet du test"></label><label class="check"><input type="checkbox" name="sequential">Exécuter les moteurs l’un après l’autre</label>
+<p id="formError" role="alert"></p><button id="submit">Lancer le run</button></form></dialog>
+</body></html>
