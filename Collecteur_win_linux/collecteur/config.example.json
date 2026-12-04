@@ -1,0 +1,12 @@
+{
+  "listen": "127.0.0.1:8081",
+  "orchestrator": "https://tnr-services.example.internal",
+  "state_dir": "/var/lib/tnr-collecteur",
+  "workers": 2,
+  "poll_seconds": 10,
+  "operation_timeout_seconds": 3600,
+  "environments": {
+    "Dev1": {"host":"tnr-dev1","root":"/srv/tnr/finalized","scopes":{"CSV":["csv"],"CRE":["cre"],"GBISML":["gbisml"]}},
+    "Hom1": {"host":"tnr-hom1","root":"/srv/tnr/finalized","scopes":{"CSV":["csv"],"CRE":["cre"],"GBISML":["gbisml"]}}
+  }
+}
